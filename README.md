@@ -2,7 +2,7 @@
 
 **An offline-first CET-4 wrong-question notebook for under-resourced schools.**
 
-**Live demo:** https://kornztt.github.io/lightboat/ *(GitHub Pages — goes live once the repo is pushed and Pages is enabled; see "Deployment status" below)*
+**Live demo:** https://kornztt.github.io/lightboat/ *(GitHub Pages — goes live once Pages is enabled on the main branch)*
 
 **No sign-up. No upload. No network needed. Your data never leaves your device.**
 
@@ -133,10 +133,7 @@ or commercial question bank.
 ## Deployment status
 
 - Code: complete, tested locally (see [`TEST-REPORT.md`](TEST-REPORT.md)).
-- GitHub repo + GitHub Pages: **not yet pushed** — the build machine has no
-  GitHub login. Pushing the repo and enabling Pages is the first step in
-  [`SUBMISSION-CHECKLIST.md`](SUBMISSION-CHECKLIST.md); the demo link above
-  goes live after that step.
+- GitHub repo: pushed 2026-11-27, commit 6b8cf12, 18 files. GitHub Pages: enable on the main branch (Settings → Pages → Deploy from branch → main, root) — the demo link above goes live after that step.
 
 ## License
 
