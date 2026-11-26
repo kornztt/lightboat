@@ -1,0 +1,81 @@
+/* LightBoat styles — no external fonts, no images, keeps the whole site small. */
+:root {
+  --bg: #f7f5ef;
+  --card: #ffffff;
+  --ink: #1d2b26;
+  --muted: #5c6b64;
+  --accent: #1a5c4d;
+  --accent-ink: #ffffff;
+  --good: #1a7a3d;
+  --bad: #b3261e;
+  --line: #d8d2c4;
+  --bar: #2e7d6b;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6; font-size: 17px;
+}
+body.large-text { font-size: 20px; }
+body.high-contrast { --bg: #ffffff; --ink: #000000; --muted: #222222; --card: #ffffff; --line: #000000; --accent: #000000; --accent-ink: #ffffff; --bar: #000000; }
+.top { background: var(--accent); color: var(--accent-ink); padding: 18px 16px 14px; }
+.top h1 { margin: 0; font-size: 24px; }
+.top .sub { font-size: 15px; font-weight: 400; opacity: .9; }
+.tagline { margin: 6px 0 0; opacity: .92; font-size: 15px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+.tabs button {
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  border-radius: 999px; padding: 8px 14px; font-size: 15px; cursor: pointer;
+}
+.tabs button.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+main { max-width: 760px; margin: 0 auto; padding: 16px 14px 40px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin: 12px 0; }
+.muted { color: var(--muted); font-size: 14px; }
+.empty { background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius); padding: 18px; }
+.q-type { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+.q-stem { font-size: 18px; margin: 0 0 10px; }
+.options { margin: 0 0 12px; padding-left: 22px; }
+.options li { margin: 4px 0; }
+.answer { background: #eef6f1; border-left: 4px solid var(--accent); padding: 10px 12px; margin: 12px 0; }
+body.high-contrast .answer { background: #ffffff; }
+.btn {
+  border: 1px solid var(--accent); background: var(--card); color: var(--accent);
+  border-radius: 8px; padding: 9px 16px; font-size: 16px; cursor: pointer; margin: 2px 4px 2px 0;
+}
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.good { border-color: var(--good); color: var(--good); }
+.btn.bad { border-color: var(--bad); color: var(--bad); }
+.btn.ghost { border-color: var(--line); color: var(--muted); }
+.btn.small { padding: 4px 10px; font-size: 14px; }
+.btn:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+form label { display: block; margin: 12px 0; font-weight: 600; }
+form input[type="text"], form input, form select, form textarea {
+  display: block; width: 100%; margin-top: 4px; padding: 9px 10px;
+  border: 1px solid var(--line); border-radius: 8px; font-size: 16px; background: var(--card); color: var(--ink);
+}
+form input[type="checkbox"] { display: inline; width: auto; }
+.opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 12px 0; }
+fieldset label { display: inline-block; margin: 4px 12px 4px 0; font-weight: 400; }
+.stat-line { font-size: 18px; }
+.bar-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.bar-label { width: 92px; flex-shrink: 0; }
+.bar-track { flex: 1; background: #e6e1d5; border-radius: 999px; height: 14px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--bar); }
+.bar-num { width: 92px; flex-shrink: 0; font-size: 14px; color: var(--muted); }
+.wordlist { list-style: none; padding: 0; }
+.wordlist li { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 6px 0; }
+.wordlist .word { font-weight: 700; }
+footer { text-align: center; color: var(--muted); font-size: 14px; padding: 0 12px 24px; }
+footer a { color: var(--accent); }
+@media (max-width: 560px) {
+  .opt-grid { grid-template-columns: 1fr; }
+  .bar-label, .bar-num { width: 70px; font-size: 13px; }
+}
+@media print {
+  .tabs, footer, .btn { display: none !important; }
+  body { background: #fff; font-size: 14px; }
+  .card { border: 1px solid #999; }
+}
